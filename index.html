@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIDES HEALTH — Start Your Journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lime: #C8F135;
+    --black: #0D0D0D;
+    --white: #F5F3EE;
+    --mid: #E8E4DC;
+    --dark: #1A1A1A;
+    --text-muted: #6B6660;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: 'Barlow', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--white);
+    border-bottom: 2px solid var(--black);
+    padding: 0 40px;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+    color: var(--black);
+  }
+
+  .nav-logo span {
+    display: inline-block;
+    background: var(--lime);
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin-left: 3px;
+    vertical-align: super;
+  }
+
+  .nav-cta {
+    background: var(--lime);
+    color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    border: 2px solid var(--black);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .nav-cta:hover { background: var(--black); color: var(--lime); }
+
+  /* ─── HERO ─── */
+  .hero {
+    margin-top: 64px;
+    background: var(--black);
+    padding: 80px 40px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: end;
+    min-height: 85vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: var(--lime);
+    border-radius: 50%;
+    opacity: 0.06;
+  }
+
+  .hero-left { padding-bottom: 80px; }
+
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px; height: 2px;
+    background: var(--lime);
+  }
+
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(52px, 7vw, 88px);
+    line-height: 0.92;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--lime);
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: #A8A4A0;
+    max-width: 440px;
+    line-height: 1.65;
+    margin-bottom: 36px;
+  }
+
+  .trust-row {
+    display: flex; flex-wrap: wrap; gap: 20px;
+  }
+
+  .trust-badge {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.3px;
+  }
+
+  .trust-badge .dot {
+    width: 7px; height: 7px;
+    background: var(--lime);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ─── VSL BLOCK ─── */
+  .hero-right {
+    position: relative;
+    align-self: end;
+  }
+
+  .vsl-frame {
+    background: #111;
+    border: 3px solid var(--lime);
+    aspect-ratio: 16/9;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .vsl-frame::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+  }
+
+  .vsl-inner {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 16px;
+  }
+
+  .play-btn {
+    width: 72px; height: 72px;
+    background: var(--lime);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 0 0 rgba(200,241,53,0.4);
+    animation: pulse 2.5s infinite;
+  }
+
+  .play-btn:hover { transform: scale(1.08); }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(200,241,53,0.4); }
+    50% { box-shadow: 0 0 0 18px rgba(200,241,53,0); }
+  }
+
+  .play-btn svg { margin-left: 5px; }
+
+  .vsl-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #888;
+  }
+
+  .vsl-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--white);
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  .vsl-caption {
+    position: absolute;
+    bottom: 16px; left: 16px;
+    font-size: 12px;
+    color: #666;
+  }
+
+  /* ─── SCROLL INDICATOR ─── */
+  .scroll-hint {
+    background: var(--black);
+    text-align: center;
+    padding: 18px;
+    border-top: 1px solid #222;
+  }
+
+  .scroll-hint span {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #555;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+
+  .scroll-arrow {
+    animation: bounce 1.8s infinite;
+    display: inline-block;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  /* ─── SOCIAL PROOF STRIP ─── */
+  .proof-strip {
+    background: var(--lime);
+    border-top: 2px solid var(--black);
+    border-bottom: 2px solid var(--black);
+    padding: 14px 40px;
+    display: flex; align-items: center; justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+    overflow: hidden;
+  }
+
+  .proof-item {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  .proof-divider {
+    width: 5px; height: 5px;
+    background: var(--black);
+    border-radius: 50%;
+    opacity: 0.4;
+  }
+
+  /* ─── SECTION HEADERS ─── */
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(36px, 5vw, 60px);
+    line-height: 0.95;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+  }
+
+  /* ─── PROBLEM SECTION ─── */
+  .problem {
+    padding: 100px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .problem-symptoms {
+    display: flex; flex-direction: column; gap: 0;
+  }
+
+  .symptom {
+    display: flex; align-items: flex-start; gap: 18px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--mid);
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+
+  .symptom.visible { opacity: 1; transform: translateX(0); }
+
+  .symptom-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 13px;
+    color: var(--lime);
+    background: var(--black);
+    width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .symptom-text strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+
+  .symptom-text span {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .problem-right .section-title { margin-bottom: 24px; }
+
+  .problem-right p {
+    font-size: 17px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .problem-right .highlight {
+    background: var(--lime);
+    color: var(--black);
+    padding: 20px 24px;
+    border-left: 4px solid var(--black);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.5;
+    margin-top: 28px;
+  }
+
+  /* ─── QUIZ SECTION ─── */
+  .quiz-section {
+    background: var(--black);
+    padding: 100px 40px;
+    position: relative;
+  }
+
+  .quiz-section::before {
+    content: 'PRE-QUALIFY';
+    position: absolute;
+    top: 40px; right: 40px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 80px;
+    color: #fff;
+    opacity: 0.03;
+    letter-spacing: -2px;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .quiz-wrapper {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .quiz-header { margin-bottom: 50px; }
+
+  .quiz-header .section-label { color: var(--lime); opacity: 0.7; }
+
+  .quiz-header .section-title { color: var(--white); margin-bottom: 16px; }
+
+  .quiz-header p {
+    color: #888;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  /* Progress */
+  .progress-bar {
+    background: #222;
+    height: 4px;
+    border-radius: 2px;
+    margin-bottom: 40px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--lime);
+    border-radius: 2px;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 14.28%;
+  }
+
+  .step-counter {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #555;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  /* Question */
+  .question-block { display: none; }
+  .question-block.active { display: block; animation: fadeUp 0.35s ease; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .question-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: clamp(24px, 3.5vw, 36px);
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 32px;
+    text-transform: uppercase;
+  }
+
+  /* Options */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .options-grid.single { grid-template-columns: 1fr; }
+
+  .option-btn {
+    background: #111;
+    border: 2px solid #333;
+    color: var(--white);
+    padding: 16px 20px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex; align-items: center; gap: 14px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .option-btn:hover {
+    border-color: var(--lime);
+    background: #181818;
+  }
+
+  .option-btn.selected {
+    border-color: var(--lime);
+    background: rgba(200,241,53,0.08);
+    color: var(--lime);
+  }
+
+  .option-letter {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    color: #555;
+    background: #1a1a1a;
+    width: 26px; height: 26px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid #333;
+    transition: all 0.15s;
+  }
+
+  .option-btn.selected .option-letter {
+    background: var(--lime);
+    color: var(--black);
+    border-color: var(--lime);
+  }
+
+  .quiz-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 32px;
+  }
+
+  .btn-next {
+    background: var(--lime);
+    color: var(--black);
+    border: 2px solid var(--lime);
+    padding: 14px 36px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .btn-next:hover { background: var(--white); border-color: var(--white); }
+  .btn-next:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  .btn-back {
+    background: transparent;
+    border: none;
+    color: #555;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+    transition: color 0.15s;
+    font-family: 'Barlow', sans-serif;
+  }
+
+  .btn-back:hover { color: var(--white); }
+
+  /* ─── TEXT INPUT ─── */
+  .text-input-wrap { margin-bottom: 12px; }
+
+  .text-input-wrap input {
+    width: 100%;
+    background: #111;
+    border: 2px solid #333;
+    color: var(--white);
+    padding: 16px 20px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .text-input-wrap input:focus { border-color: var(--lime); }
+  .text-input-wrap input::placeholder { color: #555; }
+
+  /* ─── RESULT ─── */
+  .result-block {
+    display: none;
+    text-align: center;
+    animation: fadeUp 0.4s ease;
+  }
+
+  .result-block.active { display: block; }
+
+  .result-icon {
+    width: 80px; height: 80px;
+    background: var(--lime);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 28px;
+    font-size: 36px;
+  }
+
+  .result-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(32px, 4.5vw, 52px);
+    color: var(--white);
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .result-title em {
+    color: var(--lime);
+    font-style: normal;
+  }
+
+  .result-sub {
+    color: #888;
+    font-size: 17px;
+    line-height: 1.65;
+    max-width: 480px;
+    margin: 0 auto 36px;
+  }
+
+  .result-points {
+    display: flex; flex-direction: column; gap: 12px;
+    margin-bottom: 40px;
+    text-align: left;
+  }
+
+  .result-point {
+    display: flex; align-items: flex-start; gap: 14px;
+    background: #111;
+    border: 1px solid #222;
+    padding: 16px 18px;
+  }
+
+  .result-point .tick {
+    color: var(--lime);
+    font-size: 18px;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  .result-point-text strong {
+    display: block;
+    color: var(--white);
+    font-size: 15px;
+    margin-bottom: 2px;
+  }
+
+  .result-point-text span {
+    color: #666;
+    font-size: 13px;
+  }
+
+  .btn-book {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--lime);
+    color: var(--black);
+    border: 2px solid var(--lime);
+    padding: 18px 48px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.15s;
+    margin-bottom: 16px;
+  }
+
+  .btn-book:hover { background: var(--white); border-color: var(--white); }
+
+  .book-note {
+    font-size: 13px;
+    color: #555;
+  }
+
+  /* ─── HOW IT WORKS ─── */
+  .hiw {
+    padding: 100px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .hiw-header { margin-bottom: 60px; }
+
+  .steps-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    position: relative;
+  }
+
+  .steps-row::before {
+    content: '';
+    position: absolute;
+    top: 28px; left: 10%; right: 10%;
+    height: 2px;
+    background: var(--mid);
+    z-index: 0;
+  }
+
+  .step {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 0 10px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.4s, transform 0.4s;
+  }
+
+  .step.visible { opacity: 1; transform: translateY(0); }
+
+  .step-circle {
+    width: 56px; height: 56px;
+    background: var(--white);
+    border: 2px solid var(--black);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    position: relative;
+    transition: background 0.2s;
+  }
+
+  .step:hover .step-circle {
+    background: var(--lime);
+    border-color: var(--lime);
+  }
+
+  .step-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    text-transform: uppercase;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .step-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black);
+    border-top: 2px solid var(--lime);
+    padding: 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 20px;
+  }
+
+  .footer-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    color: var(--white);
+    letter-spacing: -0.5px;
+  }
+
+  .footer-logo span { color: var(--lime); }
+
+  .footer-legal {
+    font-size: 12px;
+    color: #444;
+    max-width: 500px;
+    line-height: 1.6;
+  }
+
+  .footer-cta {
+    background: var(--lime);
+    color: var(--black);
+    border: none;
+    padding: 12px 28px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+
+  .footer-cta:hover { background: var(--white); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; min-height: auto; padding: 60px 24px 0; }
+    .problem { grid-template-columns: 1fr; gap: 50px; padding: 60px 24px; }
+    .steps-row { grid-template-columns: 1fr 1fr; gap: 30px; }
+    .steps-row::before { display: none; }
+    nav { padding: 0 24px; }
+    .proof-strip { gap: 20px; padding: 14px 24px; }
+    .quiz-section { padding: 60px 24px; }
+    .hiw { padding: 60px 24px; }
+    footer { padding: 32px 24px; }
+    .options-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 500px) {
+    .steps-row { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">TIDES HEALTH<span></span></a>
+  <a href="#quiz" class="nav-cta">Check My Eligibility →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Doctor-Led Peptide Therapy</div>
+    <h1>YOUR BODY<br>IS CAPABLE<br>OF <em>MORE.</em></h1>
+    <p class="hero-sub">Science-backed protocols prescribed by Australian doctors, compounded in Australian labs — designed to restore energy, performance, and the way you feel every day.</p>
+    <div class="trust-row">
+      <div class="trust-badge"><span class="dot"></span> Australian Doctors</div>
+      <div class="trust-badge"><span class="dot"></span> TGA Compliant</div>
+      <div class="trust-badge"><span class="dot"></span> Licensed Pharmacies</div>
+      <div class="trust-badge"><span class="dot"></span> Telehealth Convenient</div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="vsl-frame" onclick="alert('VSL video would play here')">
+      <div class="vsl-inner">
+        <div class="vsl-label">Watch — 3 min</div>
+        <button class="play-btn" aria-label="Play video">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M8 5v14l11-7L8 5z" fill="#0D0D0D"/>
+          </svg>
+        </button>
+        <div class="vsl-title">Why thousands of Australians are turning<br>to peptide therapy in 2025</div>
+      </div>
+      <div class="vsl-caption">Doctor-narrated · No obligation</div>
+    </div>
+  </div>
+</section>
+
+<div class="scroll-hint">
+  <span>Scroll to check your eligibility <span class="scroll-arrow">↓</span></span>
+</div>
+
+<!-- PROOF STRIP -->
+<div class="proof-strip">
+  <div class="proof-item">✓ Australian Owned & Operated</div>
+  <div class="proof-divider"></div>
+  <div class="proof-item">✓ Licensed Compounding Pharmacies</div>
+  <div class="proof-divider"></div>
+  <div class="proof-item">✓ AHPRA-Registered Doctors</div>
+  <div class="proof-divider"></div>
+  <div class="proof-item">✓ Made in Australian Labs</div>
+</div>
+
+<!-- PROBLEM SECTION -->
+<section>
+  <div class="problem">
+    <div class="problem-right">
+      <div class="section-label">Sound familiar?</div>
+      <div class="section-title">WHY MEN COME<br>TO TIDES</div>
+      <p>Most men over 30 notice a gradual decline they can't quite explain. Blood tests come back "normal". But normal doesn't mean optimal.</p>
+      <p>Peptide therapy works with your body's own signalling systems to restore what's been quietly fading.</p>
+      <div class="highlight">
+        "If your doctor says everything looks normal but you still feel off — that's exactly who Tides was built for."
+      </div>
+    </div>
+
+    <div class="problem-symptoms">
+      <div class="symptom">
+        <div class="symptom-num">01</div>
+        <div class="symptom-text">
+          <strong>Energy that drains by midday</strong>
+          <span>Not laziness. Likely hormonal or metabolic — both addressable.</span>
+        </div>
+      </div>
+      <div class="symptom">
+        <div class="symptom-num">02</div>
+        <div class="symptom-text">
+          <strong>Recovery that takes longer than it used to</strong>
+          <span>Training harder but not bouncing back like you once did.</span>
+        </div>
+      </div>
+      <div class="symptom">
+        <div class="symptom-num">03</div>
+        <div class="symptom-text">
+          <strong>Brain fog and reduced focus</strong>
+          <span>Mental sharpness that fluctuates — often linked to sleep and hormones.</span>
+        </div>
+      </div>
+      <div class="symptom">
+        <div class="symptom-num">04</div>
+        <div class="symptom-text">
+          <strong>Body composition shifting despite effort</strong>
+          <span>Muscle harder to hold, fat easier to gain — even with good habits.</span>
+        </div>
+      </div>
+      <div class="symptom">
+        <div class="symptom-num">05</div>
+        <div class="symptom-text">
+          <strong>Drive and motivation running low</strong>
+          <span>A flatness that's hard to describe but impossible to ignore.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ SECTION -->
+<section class="quiz-section" id="quiz">
+  <div class="quiz-wrapper">
+    <div class="quiz-header">
+      <div class="section-label">2-minute eligibility check</div>
+      <div class="section-title">FIND OUT IF<br>TIDES IS<br>RIGHT FOR YOU</div>
+      <p>Answer 6 quick questions. A Tides doctor will review your profile and confirm whether you're a good fit — before any commitment.</p>
+    </div>
+
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="step-counter" id="stepCounter">Question 1 of 6</div>
+
+    <!-- Q1 -->
+    <div class="question-block active" data-q="1">
+      <div class="question-text">How old are you?</div>
+      <div class="options-grid">
+        <button class="option-btn" onclick="selectOption(this, 1)">
+          <span class="option-letter">A</span> Under 25
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 1)">
+          <span class="option-letter">B</span> 25 – 34
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 1)">
+          <span class="option-letter">C</span> 35 – 44
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 1)">
+          <span class="option-letter">D</span> 45 – 55+
+        </button>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-block" data-q="2">
+      <div class="question-text">What's your main health goal right now?</div>
+      <div class="options-grid">
+        <button class="option-btn" onclick="selectOption(this, 2)">
+          <span class="option-letter">A</span> More energy & mental clarity
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 2)">
+          <span class="option-letter">B</span> Muscle growth & faster recovery
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 2)">
+          <span class="option-letter">C</span> Fat loss & body composition
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 2)">
+          <span class="option-letter">D</span> Anti-aging & long-term health
+        </button>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-block" data-q="3">
+      <div class="question-text">How would you describe your current energy levels on most days?</div>
+      <div class="options-grid">
+        <button class="option-btn" onclick="selectOption(this, 3)">
+          <span class="option-letter">A</span> Strong — I feel sharp and energised
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 3)">
+          <span class="option-letter">B</span> Okay — some good days, some bad
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 3)">
+          <span class="option-letter">C</span> Low — I push through but it's hard
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 3)">
+          <span class="option-letter">D</span> Very low — fatigue is affecting my life
+        </button>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question-block" data-q="4">
+      <div class="question-text">Have you ever used hormone or peptide therapy before?</div>
+      <div class="options-grid">
+        <button class="option-btn" onclick="selectOption(this, 4)">
+          <span class="option-letter">A</span> No — completely new to this
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 4)">
+          <span class="option-letter">B</span> I've researched it but never started
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 4)">
+          <span class="option-letter">C</span> Yes — with another provider
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 4)">
+          <span class="option-letter">D</span> Yes — self-managed without a doctor
+        </button>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question-block" data-q="5">
+      <div class="question-text">Do you have any current medical conditions or take regular prescribed medication?</div>
+      <div class="options-grid">
+        <button class="option-btn" onclick="selectOption(this, 5)">
+          <span class="option-letter">A</span> No medical conditions or medications
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 5)">
+          <span class="option-letter">B</span> Minor conditions, well managed
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 5)">
+          <span class="option-letter">C</span> Yes — I'd want to discuss with a doctor
+        </button>
+        <button class="option-btn" onclick="selectOption(this, 5)">
+          <span class="option-letter">D</span> Unsure — need guidance
+        </button>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="question-block" data-q="6">
+      <div class="question-text">What's your first name?</div>
+      <div class="text-input-wrap">
+        <input type="text" id="nameInput" placeholder="Enter your first name…" />
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="result-block" id="resultBlock">
+      <div class="result-icon">✓</div>
+      <div class="result-title">YOU'RE A<br><em>GREAT FIT</em></div>
+      <p class="result-sub" id="resultSub">Based on your answers, a Tides doctor can likely build a personalised protocol for you. The next step is a short telehealth consultation — no commitment required.</p>
+
+      <div class="result-points">
+        <div class="result-point">
+          <span class="tick">→</span>
+          <div class="result-point-text">
+            <strong>Initial telehealth consultation</strong>
+            <span>15 minutes with an Australian-registered doctor. They'll review your profile and confirm suitability.</span>
+          </div>
+        </div>
+        <div class="result-point">
+          <span class="tick">→</span>
+          <div class="result-point-text">
+            <strong>Personalised protocol built for you</strong>
+            <span>Your peptide program is designed around your specific health goals — not a one-size template.</span>
+          </div>
+        </div>
+        <div class="result-point">
+          <span class="tick">→</span>
+          <div class="result-point-text">
+            <strong>Compounded & delivered to your door</strong>
+            <span>Made in a TGA-compliant Australian pharmacy. Discreet. Precise. Ready to use.</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="https://tides.health/start-your-journey/" class="btn-book" target="_blank">
+        Book My Free Consultation →
+      </a>
+      <div class="book-note">No cost. No commitment. Reviewed by a real doctor.</div>
+    </div>
+
+    <!-- NAV BUTTONS -->
+    <div class="quiz-nav" id="quizNav">
+      <button class="btn-back" id="btnBack" onclick="prevStep()" style="visibility:hidden">← Back</button>
+      <button class="btn-next" id="btnNext" onclick="nextStep()" disabled>
+        Continue <span>→</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="hiw">
+  <div class="hiw-header">
+    <div class="section-label">The process</div>
+    <div class="section-title">HOW TIDES<br>WORKS</div>
+  </div>
+  <div class="steps-row">
+    <div class="step">
+      <div class="step-circle">01</div>
+      <div class="step-label">Health Assessment</div>
+      <div class="step-desc">Answer questions about your goals, health history and lifestyle.</div>
+    </div>
+    <div class="step">
+      <div class="step-circle">02</div>
+      <div class="step-label">Doctor Consult</div>
+      <div class="step-desc">Telehealth review with an AHPRA-registered Australian doctor.</div>
+    </div>
+    <div class="step">
+      <div class="step-circle">03</div>
+      <div class="step-label">Protocol Designed</div>
+      <div class="step-desc">A personalised treatment plan built around your data and goals.</div>
+    </div>
+    <div class="step">
+      <div class="step-circle">04</div>
+      <div class="step-label">Compounded</div>
+      <div class="step-desc">Prepared in a licensed Australian pharmacy to exact specifications.</div>
+    </div>
+    <div class="step">
+      <div class="step-circle">05</div>
+      <div class="step-label">Delivered & Supported</div>
+      <div class="step-desc">Discreet delivery with ongoing doctor support throughout your program.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">TIDES <span>HEALTH</span></div>
+  <div class="footer-legal">
+    All treatments are prescribed by AHPRA-registered Australian doctors and dispensed by licensed compounding pharmacies. Individual results may vary. This page is for informational purposes only and does not constitute medical advice.
+  </div>
+  <a href="https://tides.health/start-your-journey/" class="footer-cta" target="_blank">Start Your Journey →</a>
+</footer>
+
+<script>
+  let currentStep = 1;
+  const totalSteps = 6;
+  const answers = {};
+
+  function selectOption(btn, q) {
+    const block = btn.closest('.question-block');
+    block.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    answers[q] = btn.textContent.trim().slice(1).trim();
+    document.getElementById('btnNext').disabled = false;
+  }
+
+  function updateProgress() {
+    const pct = ((currentStep - 1) / totalSteps) * 100;
+    document.getElementById('progressFill').style.width = Math.max(pct, 5) + '%';
+
+    if (currentStep <= totalSteps) {
+      document.getElementById('stepCounter').textContent = `Question ${currentStep} of ${totalSteps}`;
+    }
+
+    document.getElementById('btnBack').style.visibility = currentStep > 1 ? 'visible' : 'hidden';
+  }
+
+  function nextStep() {
+    // Special handling for name input
+    if (currentStep === 6) {
+      const nameVal = document.getElementById('nameInput').value.trim();
+      if (!nameVal) {
+        document.getElementById('nameInput').focus();
+        return;
+      }
+      answers[6] = nameVal;
+      showResult(nameVal);
+      return;
+    }
+
+    const currentBlock = document.querySelector(`.question-block[data-q="${currentStep}"]`);
+    if (!currentBlock.querySelector('.option-btn.selected') && currentStep !== 6) return;
+
+    currentBlock.classList.remove('active');
+    currentStep++;
+    updateProgress();
+
+    if (currentStep <= totalSteps) {
+      const nextBlock = document.querySelector(`.question-block[data-q="${currentStep}"]`);
+      nextBlock.classList.add('active');
+
+      // Disable next for new question (unless text input)
+      if (currentStep === 6) {
+        document.getElementById('btnNext').disabled = false;
+        document.getElementById('btnNext').innerHTML = 'See My Results →';
+      } else {
+        document.getElementById('btnNext').disabled = true;
+      }
+    }
+  }
+
+  function prevStep() {
+    if (currentStep === 1) return;
+
+    // Hide result if going back from it
+    const resultBlock = document.getElementById('resultBlock');
+    if (resultBlock.classList.contains('active')) {
+      resultBlock.classList.remove('active');
+      document.getElementById('quizNav').style.display = 'flex';
+      const lastBlock = document.querySelector(`.question-block[data-q="${totalSteps}"]`);
+      lastBlock.classList.add('active');
+      document.getElementById('btnNext').innerHTML = 'See My Results →';
+      document.getElementById('btnNext').disabled = false;
+      document.getElementById('progressFill').style.width = ((totalSteps - 1) / totalSteps * 100) + '%';
+      document.getElementById('stepCounter').textContent = `Question ${totalSteps} of ${totalSteps}`;
+      document.getElementById('btnBack').style.visibility = 'visible';
+      return;
+    }
+
+    const currentBlock = document.querySelector(`.question-block[data-q="${currentStep}"]`);
+    currentBlock.classList.remove('active');
+    currentStep--;
+    updateProgress();
+
+    const prevBlock = document.querySelector(`.question-block[data-q="${currentStep}"]`);
+    prevBlock.classList.add('active');
+    document.getElementById('btnNext').disabled = !prevBlock.querySelector('.option-btn.selected');
+    document.getElementById('btnNext').innerHTML = currentStep === totalSteps ? 'See My Results →' : 'Continue <span>→</span>';
+  }
+
+  function showResult(name) {
+    document.querySelectorAll('.question-block').forEach(b => b.classList.remove('active'));
+    document.getElementById('resultBlock').classList.add('active');
+    document.getElementById('quizNav').style.display = 'none';
+    document.getElementById('progressFill').style.width = '100%';
+    document.getElementById('stepCounter').textContent = 'Profile complete';
+
+    document.getElementById('resultSub').textContent =
+      `Based on your answers, ${name}, a Tides doctor can likely build a personalised protocol for you. The next step is a short telehealth consultation — no commitment required.`;
+  }
+
+  // Handle name input enter key
+  document.getElementById('nameInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') nextStep();
+  });
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.symptom, .step').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
